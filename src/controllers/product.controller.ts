@@ -1,8 +1,9 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { productService } from "../services/product.service";
 import type { Iproducts } from "../types/product.type";
+import { bodyParser } from "../utils/parseProduct";
 
-const productController = (req: IncomingMessage, res: ServerResponse) => {
+const productController = async (req: IncomingMessage, res: ServerResponse) => {
     const url = req.url;
     const method = req.method;
     const urlParams = url?.split("/");
@@ -21,6 +22,13 @@ const productController = (req: IncomingMessage, res: ServerResponse) => {
         res.writeHead(200, { "content-type": "application/json" });
         res.end(JSON.stringify({ massage: "This is products route", data: product }));
         return;
+    }
+    else if (method === "POST" && url === "/products") {
+        const body = await bodyParser(req);
+        console.log(body);
+        
+        res.writeHead(201, { "content-type": "application/json" });
+        res.end(JSON.stringify({ massage: "Product add successfully"}));
     }
 
     res.writeHead(404, { "content-type": "application/json" });
