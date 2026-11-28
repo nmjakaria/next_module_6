@@ -14,9 +14,10 @@ const productController = (req: IncomingMessage, res: ServerResponse) => {
         res.writeHead(200, { "content-type": "application/json" });
         res.end(JSON.stringify({ massage: "This is products route", data: products }));
         return;
-    } else if (method === "GET" && id !== null) {
+    }
+    else if (method === "GET" && id !== null) {
         const products = productService();
-        const product = products.find((p:Iproducts) => p.id === id)
+        const product = products.find((p: Iproducts) => p.id === id)
         res.writeHead(200, { "content-type": "application/json" });
         res.end(JSON.stringify({ massage: "This is products route", data: product }));
         return;
